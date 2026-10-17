@@ -51,6 +51,6 @@ Release `v0.1.0-alpha.1` is a frozen export of the hardware-tested reconnect can
 
 ## Contribute
 
-Useful contributions include reproducible USB3 stall reports, lifecycle fixes, accurate link-rate reporting, and tests on other cable/port/OS combinations. See [CONTRIBUTING](CONTRIBUTING.md). Please redact serial numbers, account names, addresses and credentials from reports.
+Useful contributions include reproducible transfer-failure reports (with cable model and negotiated USB rate), lifecycle fixes, accurate link-rate reporting, and tests on other cable/port/OS combinations. See [CONTRIBUTING](CONTRIBUTING.md). Please redact serial numbers, account names, addresses and credentials from reports.
 
 Derived from [shrekoverflow/apple-ncm](https://github.com/shrekoverflow/apple-ncm) and the [Microsoft NCM sample](https://github.com/microsoft/NCM-Driver-for-Windows), with Microsoft DMF vendored. The published Windows subtree retains its MIT license; Linux code from the upstream repository is not included. See [LICENSE](LICENSE) and [THIRD_PARTY_NOTICES](THIRD_PARTY_NOTICES.md). This is not an Apple or Microsoft official driver.

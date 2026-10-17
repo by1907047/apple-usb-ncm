@@ -19,7 +19,7 @@ Hardware records used a MacBook Pro M1 and Windows 11 x64 build 26200 on a Dell 
 | USB2 memory TCP | Three upload/download pairs of 64 MiB; median upload 47.44 MB/s, download 40.77 MB/s | HS 480 Mb/s, bulk packet size 512; not disk or SMB |
 | USB2 C-drive file upload | 128 MiB; 35.29 MB/s; block hashes, flush and readback verified | Includes protocol, hashing, disk I/O, acknowledgements and logging |
 | USB3 C-drive file upload | 128 MiB; 92.91 MB/s; hashes, flush and readback verified | Observed SS 5 Gb/s class, bulk packet size 1024; not pure network speed |
-| USB3 return sequence | Upload succeeded, next download timed out; both directions stalled | Six-transfer sequence failed, not an overall pass |
+| USB3 return sequence | Upload succeeded, next download timed out; both directions stalled | Six-transfer sequence failed, not an overall pass; later attributed to the old cable (see [KNOWN_ISSUES](KNOWN_ISSUES.md)) |
 | Failure recovery | PnP call returned 0, no adapter within 45.60 s; later reappeared | Cause and recovery timing unknown |
 | Closed-lid follow-up | 1 MiB and 64 MiB downloads passed; latter 395.46 MB/s | Mac sleep was disabled; not genuine sleep/resume validation |
 
