@@ -49,6 +49,12 @@ docs/                    build, safety, results, limitations and provenance
 
 Release `v0.1.0-alpha.1` is a frozen export of the hardware-tested reconnect candidate. Later changes in the [CHANGELOG](CHANGELOG.md) have revision-specific native and hardware results in [OUT-PIPE-RECOVERY](docs/OUT-PIPE-RECOVERY.md); results do not carry forward automatically. See the [integration lessons](docs/2026-10-10-lessons-and-source-integration.zh-CN.md). [PROVENANCE](docs/PROVENANCE.md) records source identities. CI uses operating-system shims; it cannot establish kernel or hardware safety.
 
+## More
+
+- Project page: https://by1907047.github.io/apple-usb-ncm/
+- Write-up (Chinese, Bilibili): [一根 USB-C 线让 Mac 和 Windows 直连，我给 Windows 写了个网卡驱动](https://www.bilibili.com/opus/1260165377703280661)
+- Sibling project: [iPhone Monitor](https://github.com/by1907047/iphone_monitor), battery, power draw and CPU of a USB-connected iPhone in the Windows taskbar
+
 ## Contribute
 
 Useful contributions include reproducible transfer-failure reports (with cable model and negotiated USB rate), lifecycle fixes, accurate link-rate reporting, and tests on other cable/port/OS combinations. See [CONTRIBUTING](CONTRIBUTING.md). Please redact serial numbers, account names, addresses and credentials from reports.

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mac–Windows USB-C 直连网卡驱动（Apple USB NCM Driver for Windows）</title>
+<meta name="description" content="开源 Windows 驱动：用一根 USB-C 数据线让 Mac 和 Windows 直连，组成一条 USB 网线传文件、挂 SMB、远程管理。Mac to PC USB-C direct networking on Windows: a KMDF + NetAdapterCx CDC-NCM driver for the Apple 05AC:1902 device.">
+<meta name="keywords" content="Mac Windows USB-C 直连, Mac 和 Windows 传文件, USB 网卡驱动, Mac to PC USB-C networking, Mac USB-C direct networking Windows, CDC-NCM, 05AC:1902, Apple NCM driver, NetAdapterCx">
+<link rel="canonical" href="https://by1907047.github.io/apple-usb-ncm/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="一根 USB-C 线让 Mac 和 Windows 直连：Apple USB NCM 驱动">
+<meta property="og:description" content="Mac→Windows 约 200 MB/s，Windows→Mac 约 400 MB/s（USB3）。KMDF + NetAdapterCx，开源 MIT，测试签名版。">
+<meta property="og:url" content="https://by1907047.github.io/apple-usb-ncm/">
+<meta property="og:image" content="https://by1907047.github.io/apple-usb-ncm/images/social-preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Apple USB NCM Driver for Windows",
+ "operatingSystem": "Windows 11 x64 (build 26100+)", "applicationCategory": "DriverApplication",
+ "description": "Windows x64 driver for direct Mac-to-PC USB-C Ethernet (CDC-NCM) using the Apple 05AC:1902 composite device. Test-signed laboratory build.",
+ "url": "https://by1907047.github.io/apple-usb-ncm/", "downloadUrl": "https://github.com/by1907047/apple-usb-ncm/releases",
+ "license": "https://opensource.org/licenses/MIT", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}
+</script>
+<style>
+  :root { --bg: #f5f6f8; --card: #fff; --fg: #18181b; --muted: #5f6368; --accent: #005fb8; --line: #e3e5e8; --warn: #fff4ce; --warn-fg: #6b4200; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #18181b; --card: #222226; --fg: #f2f2f2; --muted: #a0a0a8; --accent: #60cdff; --line: #34343a; --warn: #3a2d17; --warn-fg: #ffcf8a; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.7 "Segoe UI", "Microsoft YaHei UI", "PingFang SC", sans-serif; }
+  main { max-width: 920px; margin: 0 auto; padding: 40px 16px 64px; }
+  h1 { font-size: 32px; line-height: 1.25; margin: 0 0 8px; }
+  h2 { font-size: 22px; margin: 40px 0 12px; }
+  .sub { color: var(--muted); margin: 0 0 20px; }
+  .btns a { display: inline-block; margin: 0 8px 8px 0; padding: 8px 18px; border-radius: 8px; text-decoration: none; border: 1px solid var(--line); color: var(--fg); background: var(--card); }
+  .btns a.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  img { max-width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--line); }
+  table { border-collapse: collapse; width: 100%; background: var(--card); }
+  th, td { border: 1px solid var(--line); padding: 6px 10px; text-align: left; }
+  .warn { background: var(--warn); color: var(--warn-fg); border-radius: 10px; padding: 12px 18px; }
+  a { color: var(--accent); }
+  ul { padding-left: 22px; }
+  footer { margin-top: 48px; color: var(--muted); font-size: 14px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>一根 USB-C 线让 Mac 和 Windows 直连</h1>
+  <p class="sub">Apple USB NCM Driver for Windows：M1 Mac 用 USB-C 数据线插到 Windows 电脑上，会出现一张 USB 网卡（CDC-NCM），但系统自带驱动报「代码 10」用不了。这个开源驱动（KMDF + NetAdapterCx，适配 05AC:1902）让两台电脑之间多一条 USB 网线：传文件、挂 SMB 共享、远程管理，不用另买 USB 转网口。</p>
+  <p class="btns">
+    <a class="primary" href="https://github.com/by1907047/apple-usb-ncm/releases">下载测试版</a>
+    <a href="https://github.com/by1907047/apple-usb-ncm">GitHub 源码</a>
+    <a href="https://www.bilibili.com/opus/1260165377703280661">B站专栏</a>
+  </p>
+  <img src="images/social-preview.png" alt="Mac 与 Windows 通过 USB-C 直连：Mac→Windows 约 200 MB/s，Windows→Mac 约 400 MB/s">
+
+  <h2>实测速度</h2>
+  <table>
+    <tr><th>线材</th><th>方向</th><th>速度（接收端计时，含 SHA256 校验）</th></tr>
+    <tr><td>USB3（5 Gbps 链路）</td><td>Mac → Windows</td><td>约 200 MB/s</td></tr>
+    <tr><td>USB3（5 Gbps 链路）</td><td>Windows → Mac</td><td>约 400 MB/s</td></tr>
+    <tr><td>USB2</td><td>双向（内存传输）</td><td>约 40–47 MB/s</td></tr>
+  </table>
+  <p>测试机为 M1 MacBook Pro + Windows 11 工作站。详见 <a href="TESTING.html">测试记录</a> 和 <a href="KNOWN_ISSUES.html">已知问题</a>。</p>
+
+  <h2>使用前请注意</h2>
+  <div class="warn">
+    <ul>
+      <li>需要 64 位 Windows 11 24H2（build 26100）或更新版本。</li>
+      <li>目前只有测试签名，没有微软正式签名，开着 Secure Boot 的普通电脑加载不了；不建议为了试它去改日常电脑的安全设置。安装与回滚见 <a href="INSTALLING.html">安装说明</a>。</li>
+      <li>只在一套 Mac + 工作站上测过；其他型号的 Mac 欢迎帮忙测试。</li>
+      <li>线材很关键：只能充电的线用不了，劣质 USB3 线会导致传输卡死。</li>
+    </ul>
+  </div>
+
+  <h2 lang="en">In English</h2>
+  <p lang="en">An open-source Windows x64 driver for direct Mac-to-PC USB-C networking. When an Apple Silicon Mac is plugged into a Windows PC over USB-C, it presents a CDC-NCM network device (USB\VID_05AC&amp;PID_1902) that the inbox UsbNcm driver fails to start (Code 10) because the Mac's NCM control interface has no notification endpoint. This KMDF + NetAdapterCx driver, derived from <a href="https://github.com/shrekoverflow/apple-ncm">shrekoverflow/apple-ncm</a> and the Microsoft NCM sample, turns the cable into a network link for file transfer, SMB and remote management, measured at about 200 MB/s Mac→Windows and 400 MB/s Windows→Mac over a 5 Gbps USB3 link. It is a test-signed laboratory build (Windows 11 build 26100+). <a href="https://github.com/by1907047/apple-usb-ncm#readme">Read the README</a>.</p>
+
+  <h2>姊妹项目</h2>
+  <p><a href="https://by1907047.github.io/iphone_monitor/">iPhone Monitor</a>：在 Windows 任务栏实时看 USB 连接的 iPhone 电量、功耗和 CPU，诊断插电仍掉电。</p>
+
+  <footer>Mac 是 Apple Inc. 的商标；本项目不是 Apple 或微软官方驱动。</footer>
+</main>
+</body>
+</html>

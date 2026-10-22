@@ -38,3 +38,9 @@ Windows 构建见 [构建说明](docs/BUILDING.md)。安装前请读 [安装与�
 实测速度、失败记录和证据范围见 [测试记录](docs/TESTING.md)，源码来源与哈希见 [版本溯源](docs/PROVENANCE.md)。上传速度不对称、属性显示错误、真正睡眠后的恢复，以及 Secure Boot 正常策略加载都还在待办范围内。
 
 Windows 代码继承上游 MIT 许可，保留微软和 DMF 的版权声明；上游 Linux 代码未纳入仓库。来源见 [第三方说明](THIRD_PARTY_NOTICES.md)。本项目不是 Apple 或 Microsoft 官方驱动。
+
+## 相关文章与项目
+
+- 项目主页：https://by1907047.github.io/apple-usb-ncm/
+- B站专栏：[一根 USB-C 线让 Mac 和 Windows 直连，我给 Windows 写了个网卡驱动](https://www.bilibili.com/opus/1260165377703280661)
+- 姊妹项目：[iPhone Monitor](https://github.com/by1907047/iphone_monitor)，在 Windows 任务栏实时看 USB 连接的 iPhone 电量、功耗和 CPU
