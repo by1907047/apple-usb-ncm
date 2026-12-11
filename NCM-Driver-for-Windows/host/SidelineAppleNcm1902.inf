@@ -1,4 +1,4 @@
-; Apple USB NCM composite-parent driver for 05AC:1902. Build template.
+; Apple USB NCM composite-parent driver for Apple silicon Macs (05AC:1902, 1903, 1905). Build template.
 ; Derived from Microsoft NCM sample; upstream copyright/license retained in source.
 [Version]
 Signature="$WINDOWS NT$"
@@ -14,6 +14,8 @@ PnpLockdown=1
 
 [Models.NTamd64.10.0...26100]
 %DeviceDesc%=Apple1902,USB\VID_05AC&PID_1902
+%DeviceDesc%=Apple1902,USB\VID_05AC&PID_1903
+%DeviceDesc%=Apple1902,USB\VID_05AC&PID_1905
 
 [Apple1902.NT]
 AddReg=Apple1902_AddReg

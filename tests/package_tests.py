@@ -5,6 +5,7 @@ import unittest
 from pathlib import Path
 
 STEM = 'SidelineAppleNcm1902'
+PIDS = ('1902', '1903', '1905')
 path = Path(sys.argv.pop(1))
 raw = path.read_bytes()
 source = raw.decode('utf-16') if raw[:2] in (b'\xff\xfe', b'\xfe\xff') else raw.decode('utf-8-sig')
@@ -60,18 +61,29 @@ class PackageTests(unittest.TestCase):
         self.assertEqual(resolve('%DiskName%'), 'Apple USB NCM Driver Package')
     def test_does_not_target_older_windows_than_the_build_kit(self):
         self.assertEqual(model_rows(26099), [])
-        self.assertEqual(len(model_rows(26100)), 1)
-        self.assertEqual(len(model_rows(26200)), 1)
-    def test_only_1902_parent_can_bind(self):
+        self.assertEqual(len(model_rows(26100)), len(PIDS))
+        self.assertEqual(len(model_rows(26200)), len(PIDS))
+    def test_only_known_apple_silicon_parents_can_bind(self):
         rows = model_rows()
-        self.assertEqual(len(rows), 1)
-        self.assertEqual([x.upper() for x in rows[0][1]], ['USB\\VID_05AC&PID_1902'])
+        self.assertEqual([[x.upper() for x in ids] for _, ids in rows],
+                         [['USB\\VID_05AC&PID_' + pid] for pid in PIDS])
+        self.assertEqual({install for install, _ in rows}, {'Apple1902'})
         for ids, expected in [(['USB\\VID_05AC&PID_1902&REV_1701','USB\\VID_05AC&PID_1902'], True),
-                              (['USB\\VID_05AC&PID_1905'], False),
+                              (['USB\\VID_05AC&PID_1903&REV_1001','USB\\VID_05AC&PID_1903'], True),
+                              (['USB\\VID_05AC&PID_1905'], True),
+                              (['USB\\VID_05AC&PID_1901'], False),
+                              (['USB\\VID_05AC&PID_1904'], False),
+                              (['USB\\VID_05AC&PID_12A8'], False),
+                              (['USB\\VID_05AC&PID_1903&MI_00'], False),
                               (['USB\\MS_COMP_WINNCM'], False),
                               (['USB\\VID_05AC&PID_1902&MI_00'], False)]:
             binds = any(i.upper() in {h.upper() for h in ids} for _, supported in rows for i in supported)
             self.assertEqual(binds, expected)
+
+    def test_inf_and_driver_admit_the_same_products(self):
+        header = Path(__file__).resolve().parents[1]/'NCM-Driver-for-Windows/host/apple1902_validation.h'
+        body = header.read_text().split('inline bool IsSupported', 1)[1].split('\n}', 1)[0]
+        self.assertEqual(re.findall(r'product == 0x([0-9a-fA-F]{4})', body), list(PIDS))
 
     def test_install_uses_independent_service_binary_and_catalog(self):
         for install, _ in model_rows():

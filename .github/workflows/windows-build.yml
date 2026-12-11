@@ -1,0 +1,49 @@
+name: Windows driver build (unsigned)
+on:
+  workflow_dispatch:
+  push:
+    branches: ['feat/**']
+permissions:
+  contents: read
+jobs:
+  build:
+    # windows-2022 ships Visual Studio 2022, the 26100 WDK and its VS extension.
+    runs-on: windows-2022
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Build Debug and Release x64, unsigned
+        shell: cmd
+        run: |
+          for /f "usebackq delims=" %%i in (`"%ProgramFiles(x86)%\Microsoft Visual Studio\Installer\vswhere.exe" -latest -property installationPath`) do call "%%i\Common7\Tools\VsDevCmd.bat" -arch=amd64
+          if not exist C:\build mkdir C:\build
+          robocopy . C:\build\apple1902 /E /XD .git /NFL /NDL /NJH >nul
+          cd /d C:\build\apple1902
+          set "Inf2CatUseLocalTime=true"
+          call NCM-Driver-for-Windows\scripts\build-1902.cmd
+      - name: Verify the generated INF and collect the package
+        if: always()
+        shell: pwsh
+        run: |
+          $src = 'C:\build\apple1902\NCM-Driver-for-Windows'
+          $out = New-Item -ItemType Directory -Force "$env:RUNNER_TEMP\package"
+          Copy-Item "$src\build-1902-*.log" $out -ErrorAction SilentlyContinue
+          $infverif = Get-ChildItem "${env:ProgramFiles(x86)}\Windows Kits\10\Tools\*\x64\infverif.exe" | Select-Object -Last 1
+          $sys = @(Get-ChildItem $src -Recurse -Filter SidelineAppleNcm1902.sys | Where-Object { Test-Path "$($_.DirectoryName)\SidelineAppleNcm1902.inf" })
+          if ($sys.Count -lt 2) { throw "expected Debug and Release packages, found $($sys.Count)" }
+          foreach ($file in $sys) {
+            $name = $file.FullName -match '\\Debug\\' ? 'Debug' : 'Release'
+            $dest = New-Item -ItemType Directory -Force "$out\$name"
+            Copy-Item "$($file.DirectoryName)\*" $dest -Include *.sys,*.inf,*.cat,*.pdb
+            & $infverif.FullName /w /v "$dest\SidelineAppleNcm1902.inf"
+            if ($LASTEXITCODE -ne 0) { throw "InfVerif failed for $name" }
+          }
+          Get-ChildItem $out -Recurse -File | Get-FileHash -Algorithm SHA256 | Format-Table Hash, Path -AutoSize | Out-String -Width 250
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: apple-usb-ncm-unsigned-x64
+          path: ${{ runner.temp }}\package
+          retention-days: 14

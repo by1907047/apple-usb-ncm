@@ -149,7 +149,7 @@ UsbNcmHostDevice::InitializeDevice(
         }
     }
 
-    // Independent experiment: only the 1902 composite parent is supported.
+    // Only the composite parent of a known Apple silicon Mac is supported.
     USB_DEVICE_DESCRIPTOR deviceDescriptor;
     WdfUsbTargetDeviceGetDeviceDescriptor(m_WdfUsbTargetDevice, &deviceDescriptor);
     

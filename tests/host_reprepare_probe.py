@@ -10,7 +10,7 @@ from lifecycle_policy_tests import function_body
 
 # Deliberately stop before USB descriptor/adapter calls: no pretend USB bus.
 creation_prefix = function_body('InitializeDevice').split(
-    '// Independent experiment: only the 1902 composite parent is supported.')[0]
+    '// Only the composite parent of a known Apple silicon Mac is supported.')[0]
 setting_body = function_body('SelectSetting')
 shim = r'''
 #include <cassert>

@@ -34,18 +34,18 @@
     },
     {
       "Path": "NCM-Driver-for-Windows/host/SidelineAppleNcm1902.inf",
-      "Bytes": 1531,
-      "SHA256": "c0478d0dde991bb72ef56ca34da3474ddd4135681696510e930cdc2dda08cac6"
+      "Bytes": 1654,
+      "SHA256": "ddf0bb76f0b4cda060b65fb27d1bb660fe0b335dbd760409851d0f6374f88472"
     },
     {
       "Path": "NCM-Driver-for-Windows/host/apple1902_validation.h",
-      "Bytes": 8405,
-      "SHA256": "531132fd7b9f6d4b705516e1b469b165ab8228d402fe40fb210848e7edde4bad"
+      "Bytes": 8825,
+      "SHA256": "a2808c79cc142a4bfe83fed0e6e880beecb4834b7890a5758efa44fd8e145db6"
     },
     {
       "Path": "NCM-Driver-for-Windows/host/device.cpp",
       "Bytes": 56322,
-      "SHA256": "2bab6116eea5f61a1f63a5c1e0b6a6023d8015531acaa0068e9a6b6ae080780e"
+      "SHA256": "4df43fc8ec06dda5941e314ba70a1ef327b90207c596c92affd8723c01f15bfb"
     },
     {
       "Path": "NCM-Driver-for-Windows/host/device.h",
@@ -73,6 +73,11 @@
       "SHA256": "b3340c193f6a4e4b3611acaba9cd633063caab4ccd06cfd9b30b0feaa4f04bc5"
     },
     {
+      "Path": "tests/host_reprepare_probe.py",
+      "Bytes": 4824,
+      "SHA256": "55798a6eb56e78f4e28d1adf29ed6249433cacdd468b6e25a2f00b1a19938e33"
+    },
+    {
       "Path": "tests/lifecycle_policy_tests.py",
       "Bytes": 8158,
       "SHA256": "688ec5b97b8c0c8331eee3736b4a4b56f268bb4249674e4f8f3d314a734b440d"
@@ -84,8 +89,8 @@
     },
     {
       "Path": "tests/package_tests.py",
-      "Bytes": 4790,
-      "SHA256": "86c8d639d093f36e0f8216ebddc6935f6432c9de7baca0b63e7ec6b6d776bfaf"
+      "Bytes": 5668,
+      "SHA256": "12522b22a54d110a4b1865f3c55e580ae018fe87417cad204b71413cd4f77185"
     },
     {
       "Path": "tests/rx_completion_probe.py",
@@ -99,8 +104,8 @@
     },
     {
       "Path": "tests/validation_tests.cpp",
-      "Bytes": 8107,
-      "SHA256": "a0c4e44d86c130a2913d04d863cfab3a0569f40233fef311566977821ad5d7af"
+      "Bytes": 9304,
+      "SHA256": "2924af1e7b1fd3a7045e4e09d7d3cbd690470986ac95a2900f29047a010b2165"
     }
   ],
   "added_after_baseline": [

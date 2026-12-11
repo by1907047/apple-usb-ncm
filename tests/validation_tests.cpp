@@ -33,12 +33,45 @@ static std::vector<unsigned char> Fixture()
     };
 }
 
+// Configuration descriptor read from a MacBook Air M1 (05ac:1903) on a USB 2.0
+// link: no SuperSpeed companions, 512-byte bulk endpoints, MAC string index 7.
+static std::vector<unsigned char> MacBookAirFixture()
+{
+    return {
+        9,2,149,0,4,1,0,0xc0,0,
+        9,4,0,0,0,2,0x0d,0,8,
+        5,0x24,0,0x10,1, 5,0x24,6,0,1,
+        13,0x24,0x0f,7,0,0,0,0,0x8e,0x3e,0,0,0,
+        6,0x24,0x1a,0,1,0xbb,
+        9,4,1,0,0,0x0a,0,1,10,
+        9,4,1,1,2,0x0a,0,1,10,
+        7,5,0x81,2,0,2,0, 7,5,1,2,0,2,0,
+        9,4,2,0,0,2,0x0d,0,6,
+        5,0x24,0,0x10,1, 5,0x24,6,2,3,
+        13,0x24,0x0f,5,0,0,0,0,0x8e,0x3e,0,0,0,
+        6,0x24,0x1a,0,1,0xbb,
+        9,4,3,0,0,0x0a,0,1,9,
+        9,4,3,1,2,0x0a,0,1,9,
+        7,5,0x82,2,0,2,0, 7,5,2,2,0,2,0
+    };
+}
+
 int main()
 {
-    // Detect reverting to 1905 detection or admitting another USB vendor.
-    CHECK(IsSupported(0x05ac,0x1902));
-    CHECK(!IsSupported(0x05ac,0x1905));
-    CHECK(!IsSupported(0x1234,0x1902));
+    // Known Apple silicon Macs only; no neighbours, iPhones or other vendors.
+    for (unsigned product : {0x1902u,0x1903u,0x1905u}) {
+        CHECK(IsSupported(0x05ac,product));
+        CHECK(!IsSupported(0x1234,product));
+    }
+    for (unsigned product : {0u,0x1901u,0x1904u,0x1906u,0x12a8u,0x12abu})
+        CHECK(!IsSupported(0x05ac,product));
+    {
+        Configuration air{};
+        const auto raw = MacBookAirFixture();
+        CHECK(raw.size()==149);
+        CHECK(ParseConfiguration(raw.data(),raw.size(),air));
+        CHECK(air.ecmOffset==28 && air.ncmOffset==41 && air.mtu==16014 && air.macIndex==7);
+    }
     Configuration c{};
     auto good = Fixture();
     CHECK(good.size()==173);

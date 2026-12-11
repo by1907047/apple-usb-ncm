@@ -10,8 +10,17 @@ struct Configuration {
     unsigned char macIndex;
 };
 
+// Apple silicon Macs expose the same two-pair NCM gadget under these product
+// IDs. Keep this list identical to the INF Models section. The ID only admits
+// the device; ParseConfiguration still rejects any other interface layout.
+//   0x1902 MacBook Pro M1 (hardware-tested)
+//   0x1903 MacBook Air M1
+//   0x1905 other M-series Macs (not hardware-tested here)
 inline bool IsSupported(unsigned vendor, unsigned product)
-{ return vendor == 0x05ac && product == 0x1902; }
+{
+    return vendor == 0x05ac &&
+        (product == 0x1902 || product == 0x1903 || product == 0x1905);
+}
 
 inline unsigned Read16(const unsigned char* p)
 { return unsigned(p[0]) | (unsigned(p[1]) << 8); }
