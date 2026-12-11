@@ -89,8 +89,8 @@
     },
     {
       "Path": "tests/package_tests.py",
-      "Bytes": 5668,
-      "SHA256": "12522b22a54d110a4b1865f3c55e580ae018fe87417cad204b71413cd4f77185"
+      "Bytes": 5848,
+      "SHA256": "344d2aeec9792f6869f9803e63daac154bf62473ec54fc620fcd9e96ff6a2e69"
     },
     {
       "Path": "tests/rx_completion_probe.py",

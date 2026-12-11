@@ -41,16 +41,16 @@ jobs:
             if ($LASTEXITCODE -ne 0) { throw "InfVerif failed for $name" }
           }
           Get-ChildItem $out -Recurse -File | Get-FileHash -Algorithm SHA256 | Format-Table Hash, Path -AutoSize | Out-String -Width 250
-      - name: Derive the side-by-side pilot package and test-sign it
+      - name: Derive the unified M-series package and test-sign it
         shell: pwsh
         run: |
           # The key exists only in this throwaway VM and is deleted below. The
           # public certificate is published so a test machine can trust it.
           $name = 'SidelineAppleNcmMSeries'
           $package = "$env:RUNNER_TEMP\package"
-          $pilot = "$package\PilotTestSigned"
-          python tools/make_pilot_package.py "$package\Release" $pilot
-          if ($LASTEXITCODE -ne 0) { throw 'pilot package failed' }
+          $unified = "$package\MSeriesTestSigned"
+          python tools/make_mseries_package.py "$package\Release" $unified
+          if ($LASTEXITCODE -ne 0) { throw 'unified package failed' }
           $kit = "${env:ProgramFiles(x86)}\Windows Kits\10"
           $signtool = "$kit\bin\10.0.26100.0\x64\signtool.exe"
           $inf2cat = "$kit\bin\10.0.26100.0\x86\inf2cat.exe"
@@ -59,25 +59,25 @@ jobs:
             & $exe @arguments
             if ($LASTEXITCODE -ne 0) { throw "$exe failed: $LASTEXITCODE" }
           }
-          $cert = New-SelfSignedCertificate -Type CodeSigningCert -Subject 'CN=Sideline Apple USB NCM M-series Pilot Test Signing' `
+          $cert = New-SelfSignedCertificate -Type CodeSigningCert -Subject 'CN=Sideline Apple USB NCM M-series Test Signing' `
             -KeyAlgorithm RSA -KeyLength 3072 -HashAlgorithm SHA256 -KeyExportPolicy NonExportable `
             -NotAfter (Get-Date).AddYears(2) -CertStoreLocation Cert:\LocalMachine\My
           try {
-            Native $infverif @('/w', '/v', "$pilot\$name.inf")
-            Native $signtool @('sign', '/sm', '/s', 'My', '/sha1', $cert.Thumbprint, '/fd', 'SHA256', "$pilot\$name.sys")
-            Native $inf2cat @('/os:10_x64', '/uselocaltime', "/driver:$pilot")
-            Native $signtool @('sign', '/sm', '/s', 'My', '/sha1', $cert.Thumbprint, '/fd', 'SHA256', "$pilot\$name.cat")
-            $public = "$pilot\pilot-test-signing.cer"
+            Native $infverif @('/w', '/v', "$unified\$name.inf")
+            Native $signtool @('sign', '/sm', '/s', 'My', '/sha1', $cert.Thumbprint, '/fd', 'SHA256', "$unified\$name.sys")
+            Native $inf2cat @('/os:10_x64', '/uselocaltime', "/driver:$unified")
+            Native $signtool @('sign', '/sm', '/s', 'My', '/sha1', $cert.Thumbprint, '/fd', 'SHA256', "$unified\$name.cat")
+            $public = "$unified\mseries-test-signing.cer"
             Export-Certificate -Cert $cert -FilePath $public | Out-Null
             Import-Certificate -FilePath $public -CertStoreLocation Cert:\LocalMachine\Root | Out-Null
-            Native $signtool @('verify', '/v', '/pa', "$pilot\$name.sys")
-            Native $signtool @('verify', '/v', '/pa', '/c', "$pilot\$name.cat", "$pilot\$name.sys")
-            Native $signtool @('verify', '/v', '/pa', '/c', "$pilot\$name.cat", "$pilot\$name.inf")
+            Native $signtool @('verify', '/v', '/pa', "$unified\$name.sys")
+            Native $signtool @('verify', '/v', '/pa', '/c', "$unified\$name.cat", "$unified\$name.sys")
+            Native $signtool @('verify', '/v', '/pa', '/c', "$unified\$name.cat", "$unified\$name.inf")
           } finally {
             Remove-Item "Cert:\LocalMachine\My\$($cert.Thumbprint)" -DeleteKey
           }
           Write-Host "Certificate thumbprint: $($cert.Thumbprint)"
-          Get-ChildItem $pilot -File | Get-FileHash -Algorithm SHA256 | Format-Table Hash, Path -AutoSize | Out-String -Width 250
+          Get-ChildItem $unified -File | Get-FileHash -Algorithm SHA256 | Format-Table Hash, Path -AutoSize | Out-String -Width 250
       - uses: actions/upload-artifact@v4
         if: always()
         with:

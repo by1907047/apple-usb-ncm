@@ -4,9 +4,12 @@ import sys
 import unittest
 from pathlib import Path
 
-STEM = 'SidelineAppleNcm1902'
 PIDS = ('1902', '1903', '1905')
 path = Path(sys.argv.pop(1))
+# Service, SYS and catalog names must all follow the INF file name.
+STEM = path.stem
+if STEM not in ('SidelineAppleNcm1902', 'SidelineAppleNcmMSeries'):
+    raise SystemExit('unexpected package name: ' + STEM)
 raw = path.read_bytes()
 source = raw.decode('utf-16') if raw[:2] in (b'\xff\xfe', b'\xfe\xff') else raw.decode('utf-8-sig')
 sections = {}

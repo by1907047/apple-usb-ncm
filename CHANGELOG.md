@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased - one package for known Apple silicon Macs
+
+- Build one test-signed package, `SidelineAppleNcmMSeries`, that binds 05AC:1902,
+  1903 and 1905. It replaces the side-by-side pilot that left out 1902.
+- Run the INF binding and install checks on the derived package as well, so its
+  models, service, SYS and catalog names cannot drift from the driver.
+- Driver source is unchanged from the pilot. The pilot passed short link and SMB
+  checks on one MacBook Air M1 (1903) at USB2 480 Mbps. The unified package itself
+  has not been installed; 1905, replug, sleep/wake and host restart are untested.
+
 ## Unreleased - consistent device and project names
 
 - Rename the repository to `apple-usb-ncm` and use Apple USB NCM Driver for Windows

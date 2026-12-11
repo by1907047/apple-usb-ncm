@@ -23,6 +23,11 @@ def main():
     run([py, 'tests/source_identity_tests.py'])
     run([py, 'tests/package_tests.py',
          'NCM-Driver-for-Windows/host/SidelineAppleNcm1902.inf'])
+    with tempfile.TemporaryDirectory(prefix='apple-mseries-') as temp:
+        unified = Path(temp) / 'package'
+        run([py, 'tools/make_mseries_package.py', '--inf-only',
+             'NCM-Driver-for-Windows/host', unified])
+        run([py, 'tests/package_tests.py', unified / 'SidelineAppleNcmMSeries.inf'])
     for test in ('build_policy_tests.py', 'lifecycle_policy_tests.py'):
         run([py, 'tests/' + test])
     with tempfile.TemporaryDirectory(prefix='apple1902-validation-') as temp:
